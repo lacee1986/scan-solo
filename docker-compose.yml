@@ -1,0 +1,36 @@
+services:
+  grocery-tracker:
+    build:
+      context: ${BUILD_CONTEXT:-.}
+      dockerfile: Dockerfile
+    image: grocery-tracker:latest
+    container_name: grocery-tracker
+    # If your bind-mounted data directory requires a specific host GID to be
+    # writable by the container (uid 1001), set CONTAINER_USER (e.g. 1001:<gid>)
+    # in .env or override `user:` in a gitignored docker-compose.override.yml.
+    user: "${CONTAINER_USER:-1001:1001}"
+    ports:
+      - "${HOST_PORT:-8788}:3000"
+    volumes:
+      - ${HOST_DATA_DIR:-./data}:/app/data
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.6-flash}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - DATA_DIR=/app/data
+      - PORT=3000
+      - TZ=${TZ:-UTC}
+      - BASE_CURRENCY=${BASE_CURRENCY:-EUR}
+      - SECONDARY_CURRENCY=${SECONDARY_CURRENCY:-}
+      - FX_RATES=${FX_RATES:-}
+      - HUF_PER_EUR=${HUF_PER_EUR:-}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-12}
+      - APP_PASSWORD=${APP_PASSWORD:-}
+      - AUTH_SECRET=${AUTH_SECRET:-}
+      - GROCERY_API_KEY=${GROCERY_API_KEY:-}
+    restart: unless-stopped

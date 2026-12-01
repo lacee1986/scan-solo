@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+/*
+ * "Family" design language with rich contrast, warm canvas parchment, and tactile cards.
+ */
+@theme {
+  --color-cream-canvas: #f2efe9;
+  --color-stone-surface: #e7e2d6;
+  --color-sand-surface: #f9f8f5;
+  --color-pure-white: #ffffff;
+  --color-ink-black: #0f172a;
+  --color-heading-charcoal: #1e293b;
+  --color-body-brown: #334155;
+  --color-muted-gray: #64748b;
+  --color-stone-border: #d8cfbe;
+
+  --color-link-blue: #2563eb;
+  --color-sky-blue: #38bdf8;
+  --color-alt-blue: #0284c7;
+  --color-grass-green: #059669;
+  --color-mint: #10b981;
+  --color-ember-orange: #ea580c;
+  --color-sun-yellow: #f59e0b;
+  --color-gold: #d97706;
+  --color-honey: #fbbf24;
+  --color-coral-pink: #ec4899;
+  --color-plum-violet: #8b5cf6;
+  --color-alert-red: #dc2626;
+
+  --text-micro: 12px;
+  --text-micro--line-height: 18px;
+  --text-micro--letter-spacing: -0.01px;
+  --text-caption: 15px;
+  --text-caption--line-height: 22px;
+  --text-caption--letter-spacing: -0.14px;
+  --text-body: 17px;
+  --text-body--line-height: 26px;
+  --text-body--letter-spacing: -0.22px;
+  --text-subheading: 19px;
+  --text-subheading--line-height: 26px;
+  --text-subheading--letter-spacing: -0.3px;
+  --text-heading: 22px;
+  --text-heading--line-height: 26px;
+  --text-heading--letter-spacing: -0.44px;
+  --text-heading-lg: 38px;
+  --text-heading-lg--line-height: 44px;
+  --text-heading-lg--letter-spacing: -0.88px;
+
+  --radius-card: 14px;
+  --radius-badge: 6px;
+  --radius-button: 32px;
+}
+
+@theme inline {
+  --font-display-face: var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-inter: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream-canvas);
+    color: var(--color-body-brown);
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(a, button, [role="button"]):focus-visible {
+    outline: 2px solid var(--color-ink-black);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  /* Distinct white card with clear border and subtle elevation */
+  .fam-card {
+    background-color: var(--color-pure-white);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-stone-border);
+    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  }
+
+  .fam-card-interactive {
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fam-card-interactive:hover {
+    border-color: #b8ac97;
+    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  }
+
+  /* Secondary surface with soft warm tint and clean inner border */
+  .fam-panel {
+    background-color: var(--color-sand-surface);
+    border-radius: calc(var(--radius-card) - 2px);
+    border: 1px solid #e3dcd0;
+  }
+
+  .fam-input {
+    background-color: var(--color-pure-white);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-stone-border);
+    color: var(--color-heading-charcoal);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .fam-input::placeholder {
+    color: var(--color-muted-gray);
+  }
+  .fam-input:focus {
+    outline: none;
+    border-color: var(--color-ink-black);
+    box-shadow: 0 0 0 1px var(--color-ink-black);
+  }
+
+  /* Primary action: dark pill button */
+  .fam-pill-dark {
+    background-color: var(--color-ink-black);
+    color: #ffffff;
+    border-radius: 9999px;
+    font-weight: 600;
+    letter-spacing: -0.009em;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+  .fam-pill-dark:hover {
+    background-color: #1e293b;
+  }
+  .fam-pill-dark:disabled {
+    opacity: 0.45;
+  }
+
+  /* Tonal secondary pill */
+  .fam-pill-sand {
+    background-color: var(--color-sand-surface);
+    color: var(--color-heading-charcoal);
+    border-radius: 9999px;
+    font-weight: 600;
+    letter-spacing: -0.009em;
+    border: 1px solid var(--color-stone-border);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .fam-pill-sand:hover {
+    background-color: #eae5d9;
+    border-color: #c9bfae;
+  }
+
+  .fam-badge {
+    border-radius: 9999px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .fam-link {
+    color: var(--color-link-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+  }
+
+  .fam-track {
+    background-color: var(--color-stone-surface);
+  }
+
+  /* Eyebrow section headers: high-contrast slate uppercase */
+  .fam-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-muted-gray);
+  }
+
+  /* Calm sentence-case form labels */
+  .fam-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-muted-gray);
+  }
+}
+
+.active-scale {
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.12s ease;
+}
+.active-scale:active {
+  transform: scale(0.97);
+}
+
+.safe-area-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes famFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes famSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes famToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fam-fade-in {
+  animation: famFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fam-sheet-in {
+  animation: famSheetIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fam-toast-in {
+  animation: famToastIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fam-fade-in,
+  .fam-sheet-in,
+  .fam-toast-in {
+    animation: none;
+  }
+  .active-scale,
+  .fam-card-interactive {
+    transition: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone-border);
+  border-radius: 9999px;
+}

@@ -1,0 +1,27 @@
+# The host tree lives on an SMB share and is installed/built for a different
+# platform. `COPY . .` overlays rather than replaces a directory, so without
+# these rules the Windows-only native bindings get mixed into the Alpine ones
+# installed by the deps stage.
+node_modules
+.next
+out
+
+# Runtime state and secrets must never be baked into an image layer.
+data
+.env
+.env.*
+
+# Not needed to build, and changing them would needlessly bust the layer cache.
+.git
+.gitignore
+.gemini
+.vscode
+.idea
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.override.yml
+deploy.sh
+*.md
+*.log
+npm-debug.log*
