@@ -16,6 +16,7 @@ Mobile-first PWA + desktop Insights dashboard powered by **Vision LLMs (Gemini, 
 </p>
 
 <p>
+  <a href="#-screenshots">📸 Screenshots</a> •
   <a href="#-features">✨ Features</a> •
   <a href="#-quick-start">🚀 Quick Start</a> •
   <a href="#-how-a-receipt-flows">🧾 How a Receipt Flows</a> •
@@ -34,6 +35,18 @@ Mobile-first PWA + desktop Insights dashboard powered by **Vision LLMs (Gemini, 
 
 > [!NOTE]
 > **Optional Password Gate & Deployment Target:** By default (`APP_PASSWORD` blank), Scan Solo opens immediately with zero login prompts for private LAN/VPN use. Set `APP_PASSWORD` in `.env` to enable a lightweight household login gate (`/login`) when hosting on a VPS or behind a reverse proxy (use HTTPS if exposed publicly). Because Scan Solo stores SQLite and receipt photos on a persistent local volume, deploy it with Docker / NAS / VPS / container PaaS (not ephemeral serverless hosts like Vercel).
+
+---
+
+## 📸 Screenshots
+
+**Desktop Overview** *(with optional `SECONDARY_CURRENCY=HUF` conversion enabled; hidden by default)*
+
+![Desktop Overview](./assets/desktop-overview.jpg)
+
+**Mobile PWA View**
+
+<img src="./assets/mobile-overview.jpg" alt="Mobile Overview" width="340" />
 
 ---
 
@@ -207,6 +220,7 @@ scan-solo/
 ├── Dockerfile                    # Multi-stage Next.js standalone + Alpine build
 ├── LICENSE                       # MIT License
 ├── README.md
+├── assets/                       # README screenshots
 ├── docker-compose.yml            # Self-hosted container definition
 ├── next.config.ts
 ├── package.json
